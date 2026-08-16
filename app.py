@@ -1,9 +1,20 @@
 from config.database import get_connection
 from models.student import Student
+from repositories.student_repository import Student_repo
 
-conn = get_connection()
+student = Student(
+    None,
+    "Liyon",
+    "S",
+    "2005-05-30",
+    "liyon@sample.com",
+    "SE",
+    "0712345678"
+)
 
-print("Connected Successfuly...")
+repository = Student_repo()
 
-conn.close()
+repository.create_student(student)
+
+print("Student added successfully!")
 
