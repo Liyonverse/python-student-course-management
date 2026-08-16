@@ -64,4 +64,35 @@ class Student_repo:
             print(f"Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Course : {student.course}\n Phone Number : {student.phone}  ")
 
 
-    
+    def update_students(self,student,uid):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        query = """
+                UPDATE tblstudent
+                    SET
+                        firstname = ?,
+                        lastname = ?,
+                        dob = ?,
+                        email = ?,
+                        course = ?,
+                        phone =  ?
+                WHERE stu_id = ?
+
+                """
+
+        cursor.execute(query,
+            (
+            student.firstname,
+            student.lastname,
+            student.dob,
+            student.email,
+            student.course,
+            student.phone,uid))
+        cursor.commit()
+        
+
+        cursor.close()
+        conn.close()
+
+        print("Updated Successfully!")

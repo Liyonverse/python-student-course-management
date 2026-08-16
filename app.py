@@ -2,15 +2,16 @@ from config.database import get_connection
 from models.student import Student
 from repositories.student_repository import Student_repo
 
-# student = Student(
-#     None,
-#     "Liyon",
-#     "S",
-#     "2005-05-30",
-#     "liyon@sample.com",
-#     "SE",
-#     "0712345678"
-# )
+student = Student(
+    None,
+    "Spider",
+    "man",
+    "2005-05-10",
+    "spidy@sample.com",
+    "CS",
+    "0712345678"
+)
+uid = 2
 
 repository = Student_repo()
 
@@ -18,7 +19,9 @@ repository = Student_repo()
 
 # print("Student added successfully!")
 
-repository.show_all_students()
+# repository.show_all_students()
+
+repository.update_students(student,uid)
 
 
 
