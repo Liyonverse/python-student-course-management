@@ -1,4 +1,5 @@
 from config.database import get_connection
+from models.student import Student
 
 class Student_repo:
 
@@ -30,3 +31,37 @@ class Student_repo:
 
         cursor.close()
         conn.close()
+
+
+    def show_all_students(self):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        query = """
+
+                SELECT * FROM tblstudent
+
+                """
+
+        cursor.execute(query)
+
+        rows =  cursor.fetchall()
+
+        cursor.close()
+        conn.close()
+
+        for row in rows:
+            student = Student(
+                row[0],
+                row[1],
+                row[2],
+                row[3],
+                row[4],
+                row[5],
+                row[6]
+            )
+
+            print(f"Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Course : {student.course}\n Phone Number : {student.phone}  ")
+
+
+    
