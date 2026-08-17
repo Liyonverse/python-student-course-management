@@ -129,3 +129,22 @@ class Student_repo:
         conn.close()
 
         print("Updated Successfully!")
+
+
+    def delete_student(self,del_id):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        query = """
+                DELETE FROM tblstudent
+                WHERE stu_id = ?
+
+                """
+
+        cursor.execute(query,del_id)
+        cursor.commit()
+
+        conn.close()
+        cursor.close()
+
+        print("Deleted Successfully!")

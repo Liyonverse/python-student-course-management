@@ -12,7 +12,8 @@ from repositories.student_repository import Student_repo
 #     "0712345678"
 # )
 # uid = 2
-slt_id = 2
+# slt_id = 2
+del_id = 2
 
 repository = Student_repo()
 
@@ -24,7 +25,7 @@ repository = Student_repo()
 
 # repository.update_students(student,uid)
 
-repository.show_thestudent(slt_id)
+# repository.show_thestudent(slt_id)
 
-
+repository.delete_student(del_id)
 
