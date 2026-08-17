@@ -61,7 +61,7 @@ class Student_repo:
                 row[6]
             )
 
-            print(f" Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Course : {student.course}\n Phone Number : {student.phone}  ")
+            print(f" Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Course : {student.course}\n Phone Number : {student.phone} \n\n  ")
 
 
     def show_thestudent(self,slt_id):
