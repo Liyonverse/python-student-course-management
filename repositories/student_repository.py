@@ -64,7 +64,7 @@ class Student_repo:
             print(f" Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Course : {student.course}\n Phone Number : {student.phone} \n\n  ")
 
 
-    def show_thestudent(self,slt_id):
+    def show_thestudent(self,m_id):
         conn = get_connection()
         cursor = conn.cursor()
 
@@ -76,7 +76,7 @@ class Student_repo:
 
                 """
 
-        cursor.execute(query,slt_id)
+        cursor.execute(query,m_id)
         rows = cursor.fetchall()
 
         conn.close()
@@ -97,7 +97,7 @@ class Student_repo:
 
 
 
-    def update_students(self,student,uid):
+    def update_students(self,student,m_id):
         conn = get_connection()
         cursor = conn.cursor()
 
@@ -121,7 +121,7 @@ class Student_repo:
             student.dob,
             student.email,
             student.course,
-            student.phone,uid))
+            student.phone,m_id))
         cursor.commit()
         
 
@@ -131,7 +131,7 @@ class Student_repo:
         print("Updated Successfully!")
 
 
-    def delete_student(self,del_id):
+    def delete_student(self,m_id):
         conn = get_connection()
         cursor = conn.cursor()
 
@@ -141,7 +141,7 @@ class Student_repo:
 
                 """
 
-        cursor.execute(query,del_id)
+        cursor.execute(query,m_id)
         cursor.commit()
 
         conn.close()

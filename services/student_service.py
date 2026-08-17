@@ -2,6 +2,7 @@ from repositories.student_repository import Student_repo
 from models.student import Student
 import datetime
 
+
 class Student_services:
     def __init__(self,student):
         self.student_repo = Student_repo()
@@ -35,20 +36,20 @@ class Student_services:
         return self.student_repo.show_all_students()
 
 
-    def check_show_thestudent(self,slt_id):
-        if slt_id <= 0 :
+    def check_show_thestudent(self,m_id):
+        if m_id <= 0 :
             raise ValueError("Give a Valid ID!")
-        self.student_repo.show_thestudent(slt_id)
+        self.student_repo.show_thestudent(m_id)
 
 
-    def check_update(self,student):
+    def check_update(self,student,m_id):
         if not self.student.firstname:
             raise ValueError("First name is required!")
         
         if not self.student.lastname:
             raise ValueError("Last name is required!")
         
-        if self.student.dob is not datetime:
+        if not self.student.dob :
             raise ValueError("DOB must be this format (yyyy-mm-dd)")
         
         if not self.student.email:
@@ -60,11 +61,11 @@ class Student_services:
         if not self.student.phone:
             raise ValueError("Valid phone number is required!")
         
-        self.student_repo.update_students(student)
+        self.student_repo.update_students(student,m_id)
 
 
-    def check_delete(self,del_id):
-        if del_id <= 0 :
+    def check_delete(self,m_id):
+        if m_id <= 0 :
             raise ValueError("Give a valid ID!")
-        self.student_repo.delete_student(del_id)
+        self.student_repo.delete_student(m_id)
         
