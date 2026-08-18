@@ -6,22 +6,15 @@ from ui.menu import Menu
 import os
 import time 
 
-student = Student(
-    None,
-    "Spidy",
-    "Man",
-    "2005-05-10",
-    "spidy@sample.com",
-    "CS",
-    "071269834"
-)
+
 uid = 2
 slt_id = 3
 del_id = 3
 
+
 menu = Menu()
 
-service = Student_services(student)
+service = Student_services()
 
 repository = Student_repo()
 
@@ -33,7 +26,7 @@ while(True):
     ans = menu.get_choice()
 
     if ans == "1":
-        service.check_creating(student)
+        menu.ask_student(service)
         print("\nStudent added successfully")
         time.sleep(3)
 
@@ -48,7 +41,7 @@ while(True):
 
     elif ans == "4":
         m_id = int(input("ID : "))
-        service.check_update(student,m_id)
+        menu.ask_student_for_update(m_id,service)
         print("\nStudent updated successfully")
         time.sleep(3)
 
@@ -65,18 +58,3 @@ while(True):
         print(f"Your choice '{ans}' is Invalid!")
 
 
-# repository.create_student(student)
-
-# print("Student added successfully!")
-
-# repository.show_all_students()
-
-# repository.update_students(student,uid)
-
-# repository.show_thestudent(slt_id)
-
-# repository.delete_student(del_id)
-
-# service.check_creating(student)
-
-service.check_all_view()

@@ -4,29 +4,28 @@ import datetime
 
 
 class Student_services:
-    def __init__(self,student):
+    def __init__(self):
         self.student_repo = Student_repo()
-        self.student = student
 
 
     def check_creating(self,student):
 
-        if not self.student.firstname:
+        if not student.firstname:
             raise ValueError("First name is required!")
 
-        if not self.student.lastname:
+        if not student.lastname:
             raise ValueError("Last name is required!")
 
-        if not self.student.dob :
+        if not student.dob :
             raise ValueError("DOB must be this format (yyyy-mm-dd)")
 
-        if not self.student.email:
+        if not student.email:
             raise ValueError("Email is required!")
 
-        if not self.student.course:
+        if not student.course:
             raise ValueError("Course is required!")
 
-        if not self.student.phone:
+        if not student.phone:
             raise ValueError("Valid phone number is required!")
 
         self.student_repo.create_student(student)
@@ -43,22 +42,22 @@ class Student_services:
 
 
     def check_update(self,student,m_id):
-        if not self.student.firstname:
+        if not student.firstname:
             raise ValueError("First name is required!")
         
-        if not self.student.lastname:
+        if not student.lastname:
             raise ValueError("Last name is required!")
         
-        if not self.student.dob :
+        if not student.dob :
             raise ValueError("DOB must be this format (yyyy-mm-dd)")
         
-        if not self.student.email:
+        if not student.email:
             raise ValueError("Email is required!")
         
-        if not self.student.course:
+        if not student.course:
             raise ValueError("Course is required!")
         
-        if not self.student.phone:
+        if not student.phone:
             raise ValueError("Valid phone number is required!")
         
         self.student_repo.update_students(student,m_id)
