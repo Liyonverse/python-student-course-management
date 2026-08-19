@@ -7,10 +7,6 @@ import os
 import time 
 
 
-uid = 2
-slt_id = 3
-del_id = 3
-
 
 menu = Menu()
 
