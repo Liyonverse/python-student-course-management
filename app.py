@@ -1,6 +1,8 @@
 from config.database import get_connection
 from models.student import Student
+from models.course import Course
 from repositories.student_repository import Student_repo
+from repositories.course_repositary import Course_repo
 from services.student_service import Student_services
 from ui.menu import Menu
 import os
@@ -14,6 +16,11 @@ service = Student_services()
 
 repository = Student_repo()
 
+course = Course(None,"SE","3 years",1000000.00)
+
+repo = Course_repo()
+
+repo.create_course(course)
 
 while(True):
 
