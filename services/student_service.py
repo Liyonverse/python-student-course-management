@@ -1,6 +1,4 @@
 from repositories.student_repository import Student_repo
-from models.student import Student
-import datetime
 
 
 class Student_services:
