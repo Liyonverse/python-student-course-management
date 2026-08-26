@@ -16,13 +16,13 @@ service = Student_services()
 
 repository = Student_repo()
 
-course = Course(None,"SE","3 years",1000000.00)
+course = Course(None,"CS","4 years",1500000.00)
 
 repo = Course_repo()
 
-repo.create_course(course)
+repo.update_courses(course,2)
 
-while(True):
+while(False):
 
     os.system("cls")
     menu.display()

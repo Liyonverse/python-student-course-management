@@ -27,3 +27,87 @@ class Course_repo:
 
         cursor.close()
         conn.close()
+
+
+    def show_all_courses(self):
+        conn = get_connection()
+        cursor = conn.cursor()
+    
+        query = """
+    
+                SELECT * FROM tblcourses
+
+                """
+    
+        cursor.execute(query)
+    
+        rows =  cursor.fetchall()
+    
+        cursor.close()
+        conn.close()
+    
+        for row in rows:
+            course = Course(
+                row[0],
+                row[1],
+                row[2],
+                row[3]
+             )
+    
+            print(f" \n Cousre ID : {course.c_id}\n Cousre : {course.c_name}\n Duration : {course.duration}\n Total fee : {course.package:,} ")
+
+
+    def show_thescourse(self,m_id):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        query = """    
+                SELECT *
+                FROM tblcourses
+                WHERE course_id = ?
+    
+                """
+    
+        cursor.execute(query,m_id)
+        rows = cursor.fetchall()
+    
+        conn.close()
+        cursor.close()
+    
+        for row in rows:
+            course = Course(
+                row[0],
+                row[1],
+                row[2],
+                row[3]
+            )
+    
+        print(f" \n Cousre ID : {course.c_id}\n Cousre : {course.c_name}\n Duration : {course.duration}\n Total fee : {course.package:,} ")
+
+
+    def update_courses(self,course,m_id):
+        conn = get_connection()
+        cursor = conn.cursor()
+    
+        query = """
+                UPDATE tblcourses
+                    SET
+                        c_name = ?,
+                        duration = ?,
+                        package = ?
+                WHERE course_id = ?
+                """
+    
+        cursor.execute(query,
+            (
+            course.c_name,
+            course.duration,
+            course.package,
+            m_id))
+        cursor.commit()
+            
+    
+        cursor.close()
+        conn.close()
+    
+        print("Updated Successfully!")
