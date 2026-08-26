@@ -111,3 +111,22 @@ class Course_repo:
         conn.close()
     
         print("Updated Successfully!")
+
+
+    def delete_course(self,m_id):
+        conn = get_connection()
+        cursor = conn.cursor()
+    
+        query = """
+                DELETE FROM tblcourses
+                WHERE course_id = ?
+    
+                """
+    
+        cursor.execute(query,m_id)
+        cursor.commit()
+    
+        conn.close()
+        cursor.close()
+    
+        print("Deleted Successfully!")

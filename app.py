@@ -20,7 +20,7 @@ course = Course(None,"CS","4 years",1500000.00)
 
 repo = Course_repo()
 
-repo.update_courses(course,2)
+repo.delete_course(2)
 
 while(False):
 
