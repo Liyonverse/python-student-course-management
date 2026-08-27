@@ -86,7 +86,7 @@ def course_operations():
 
         if ans == "1":
             menu.ask_course(service)
-            print("\nStudent added successfully")
+            print("\nCourse added successfully")
             time.sleep(3)
 
         elif ans == "2":

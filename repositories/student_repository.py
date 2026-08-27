@@ -11,7 +11,7 @@ class Student_repo:
         query = """
 
         INSERT INTO tblstudent (
-        firstname, lastname, dob, email, course, phone
+        firstname, lastname, dob, email, phone, course_id
         )
         VALUES (
         ?,?,?,?,?,?
@@ -24,8 +24,8 @@ class Student_repo:
             student.lastname,
             student.dob,
             student.email,
-            student.course,
-            student.phone))
+            student.phone,
+            student.course))
 
         conn.commit()
 
@@ -61,7 +61,7 @@ class Student_repo:
                 row[6]
             )
 
-            print(f"\n Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Course : {student.course}\n Phone Number : {student.phone} \n\n  ")
+            print(f"\n Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Phone Number : {student.phone} \n Course ID : {student.course}\n ")
 
 
     def show_thestudent(self,m_id):
@@ -70,7 +70,7 @@ class Student_repo:
 
         query = """
 
-                SELECT stu_id,firstname, lastname, dob, email, course, phone
+                SELECT stu_id,firstname, lastname, dob, email, phone, course_id
                 FROM tblstudent
                 WHERE stu_id = ?
 
@@ -93,7 +93,7 @@ class Student_repo:
                 row[6]
             )
 
-        print(f"\n Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n Course : {student.course}\n Phone Number : {student.phone}  ")
+        print(f"\n Student ID : {student.stu_id}\n Name : {student.firstname} {student.lastname}\n DOB : {student.dob}\n Email : {student.email}\n  Phone Number : {student.phone}\n Course : {student.course}\n ")
 
 
 
@@ -108,8 +108,8 @@ class Student_repo:
                         lastname = ?,
                         dob = ?,
                         email = ?,
-                        course = ?,
-                        phone =  ?
+                        phone =  ?,
+                        course_id = ?
                 WHERE stu_id = ?
 
                 """
@@ -120,8 +120,8 @@ class Student_repo:
             student.lastname,
             student.dob,
             student.email,
-            student.course,
-            student.phone,m_id))
+            student.phone,
+            student.course,m_id))
         cursor.commit()
         
 

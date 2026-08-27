@@ -49,8 +49,8 @@ class Menu:
         l_name = input("Last Name : ").strip().title()
         date_B = input("DOB : ").strip()
         mail = input("Email : ").strip()
-        stream = input("Course : ").strip().title()
         no = input("Phone number : ").strip()
+        stream = int(input("Course ID : "))
 
         student = Student(
             None,
@@ -58,8 +58,8 @@ class Menu:
             l_name,
             date_B,
             mail,
-            stream,
-            no
+            no,
+            stream
         )
 
         service.check_creating(student)
@@ -71,7 +71,7 @@ class Menu:
         print("\n------------------------------")
         print("       Add new Student")
         print("--------------------------------")
-        c_name = input("Course Name : ").strip().title()
+        c_name = input("Course Name : ").strip()
         duration = input("Course duration : ").strip()
         payment = float(input("Total course fee : Rs. "))
         
@@ -97,8 +97,8 @@ class Menu:
         l_name = input("Last Name : ").strip().title()       
         date_B = input("DOB : ").strip()
         mail = input("Email : ").strip()
-        stream = input("Course : ").strip()
         no = input("Phone number : ").strip()
+        stream = int(input("Course ID : "))
     
         student = Student(
             None,
@@ -106,8 +106,8 @@ class Menu:
             l_name,
             date_B,
             mail,
+            no,
             stream,
-            no
                 )
 
         service.check_update(student,m_id)
@@ -120,7 +120,7 @@ class Menu:
         print("\n------------------------------")
         print("       Add new Student")
         print("--------------------------------")
-        c_name = input("Course Name : ").strip().title()
+        c_name = input("Course Name : ").strip()
         duration = input("Course duration : ").strip()
         payment = input("Total course fee : Rs. ")
         

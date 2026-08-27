@@ -20,12 +20,12 @@ class Student_services:
         if not student.email:
             raise ValueError("Email is required!")
 
-        if not student.course:
-            raise ValueError("Course is required!")
-
         if not student.phone:
             raise ValueError("Valid phone number is required!")
 
+        if 0 >= student.course:
+            raise ValueError("Give a valid ID!")
+        
         self.student_repo.create_student(student)
 
 
@@ -52,11 +52,11 @@ class Student_services:
         if not student.email:
             raise ValueError("Email is required!")
         
-        if not student.course:
-            raise ValueError("Course is required!")
-        
         if not student.phone:
             raise ValueError("Valid phone number is required!")
+
+        if 0 >= student.course:
+            raise ValueError("Give a valid ID!")
         
         self.student_repo.update_students(student,m_id)
 
