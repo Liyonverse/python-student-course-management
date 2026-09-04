@@ -9,7 +9,7 @@ class Menu:
         print("     STUDENT MANAGEMENT SYSTEM")
         print("================================")
         print()
-        print("1. Student Operstions")
+        print("1. Student Operations")
         print("2. Course Operations")
     
     def display(self):
@@ -50,6 +50,12 @@ class Menu:
         date_B = input("DOB : ").strip()
         mail = input("Email : ").strip()
         no = input("Phone number : ").strip()
+
+        print(f"SE ID:7 ")
+        print(f"CS ID:9 ")
+
+
+
         stream = int(input("Course ID : "))
 
         student = Student(

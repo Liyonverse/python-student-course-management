@@ -10,13 +10,6 @@ import os
 import time 
 
 
-
-# repository = Student_repo()
-
-# course = Course(None,"SE","3 years",1000000.00)
-
-# cservice = Course_services()
-
 def main():
     menu = Menu()
 
