@@ -130,3 +130,25 @@ class Course_repo:
         cursor.close()
     
         print("Deleted Successfully!")
+
+
+    def Show_course_id():
+        conn = get_connection()
+        cursor = conn.cursor()
+            
+        query = """
+            
+                SELECT * FROM tblcourses
+    
+                """
+            
+        cursor.execute(query)
+            
+        rows =  cursor.fetchall()
+            
+        cursor.close()
+        conn.close()
+            
+        for row in rows:
+            
+            print(f" Cousre : {row[1]} ==>  Cousre ID : {row[0]} ")

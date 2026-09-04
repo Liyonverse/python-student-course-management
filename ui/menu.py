@@ -1,5 +1,6 @@
 from models.student import Student
 from models.course import Course
+from repositories.course_repositary import Course_repo
 import os
 
 class Menu:
@@ -51,10 +52,7 @@ class Menu:
         mail = input("Email : ").strip()
         no = input("Phone number : ").strip()
 
-        print(f"SE ID:7 ")
-        print(f"CS ID:9 ")
-
-
+        Course_repo.Show_course_id()
 
         stream = int(input("Course ID : "))
 
